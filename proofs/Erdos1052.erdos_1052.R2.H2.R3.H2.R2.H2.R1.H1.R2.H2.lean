@@ -8,16 +8,29 @@ namespace ODStep_Erdos1052_erdos_1052_R2_H2_R3_H2_R2_H2_R1_H1_R2_H2
 open EuclideanGeometry 
 open scoped BigOperators Classical
 
+private lemma od_m3 (p e : ℕ) (h : p % 3 = 2 ∧ Odd e) : 3 ∣ 1 + p ^ e := by
+  obtain ⟨h2, s, rfl⟩ := h
+  have h4 : 4 ^ s % 3 = 1 := by (rw [Nat.pow_mod]) <;> norm_num
+  have hm : p ^ (2 * s + 1) % 3 = 2 := by
+    rw [Nat.pow_mod, h2, pow_succ, pow_mul]
+    norm_num
+    omega
+  exact Nat.dvd_of_mod_eq_zero (by omega)
+
 theorem leaf : OMA.R_Erdos1052_erdos_1052_R2_H2_R3_H2_R2_H2_R1_H1_R2.H2 := by
   unfold OMA.R_Erdos1052_erdos_1052_R2_H2_R3_H2_R2_H2_R1_H1_R2.H2
-  intro p e hp hp2 hp4 he
-  have hsq : p ^ 2 % 4 = 1 := by rw [Nat.pow_mod, hp4]
-  have h1 : p ^ e % 4 = 3 := by
-    obtain ⟨k, rfl⟩ := he
-    rw [pow_succ, pow_mul, Nat.mul_mod, Nat.pow_mod, hsq, one_pow, hp4] <;> norm_num
-  have hne : 1 + p ^ e ≠ 0 := by omega
-  have h4 : 2 ^ 2 ∣ 1 + p ^ e := Nat.dvd_of_mod_eq_zero (show (1 + p ^ e) % 4 = 0 by omega)
-  exact (Nat.prime_two.pow_dvd_iff_le_factorization hne).mp h4
+  intro p e
+  constructor
+  · exact od_m3 p e
+  · intro h
+    have : p ^ e % 3 = 1 := by
+      rcases h with h1 | ⟨h2, s, rfl⟩
+      · (rw [Nat.pow_mod, h1, one_pow]) <;> norm_num
+      · have h4 : 4 ^ s % 3 = 1 := by (rw [Nat.pow_mod]) <;> norm_num
+        rw [Nat.pow_mod, h2, ← two_mul, pow_mul]
+        norm_num
+        exact h4
+    omega
 
 end ODStep_Erdos1052_erdos_1052_R2_H2_R3_H2_R2_H2_R1_H1_R2_H2
 
