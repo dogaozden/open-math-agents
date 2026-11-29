@@ -43,3 +43,4 @@ theorem OMA.solution : OMA.R_Erdos396_erdos_396_R3_H2_R3_H2_R2_H3_R1_H2_R3.H3 :=
       exact hex ⟨i, hi, hnz⟩
     rw [Finset.sum_eq_zero hzero]
     exact Nat.zero_le B
+
