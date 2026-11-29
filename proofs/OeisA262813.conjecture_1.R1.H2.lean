@@ -95,3 +95,4 @@ theorem OMA.solution : OMA.R_OeisA262813_conjecture_1_R1.H2 := by
   · exact ⟨0, 7, 18, by norm_num, by norm_num⟩
   · exact ⟨1, 7, 18, by norm_num, by norm_num⟩
   · exact ⟨2, 19, 12, by norm_num, by norm_num⟩
+
