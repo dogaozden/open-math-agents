@@ -35,3 +35,4 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H2_R2_H2_R2_H1_R3.H2 := by
       exact ⟨hdS, by omega⟩
   have hq3 : 3 ≤ q := (Finset.mem_Icc.mp (hSu hqS)).1
   exact ⟨hq3, hchain.2, Nat.le_of_dvd (by positivity) htd⟩
+
