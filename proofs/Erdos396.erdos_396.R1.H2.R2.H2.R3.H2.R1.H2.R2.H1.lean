@@ -79,3 +79,4 @@ theorem OMA.solution : OMA.R_Erdos396_erdos_396_R1_H2_R2_H2_R3_H2_R1_H2_R2.H1 :=
       Finsupp.coe_add, Pi.add_apply]
   rw [e, hdesc (k + 1) hkn1]
   exact hsmall
+
