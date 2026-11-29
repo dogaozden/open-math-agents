@@ -26,3 +26,4 @@ theorem OMA.solution : OMA.R_Erdos396_erdos_396_R2_H2_R3_H2_R3_H2_R3_H2_R1.H1 :=
   have hp1 : 1 ≤ p - 1 := by have := hp.two_le; omega
   have h2 : 1 * 1 ≤ (p - 1) * padicValNat p (Nat.choose (2 * n) n) := Nat.mul_le_mul hp1 hv
   omega
+
