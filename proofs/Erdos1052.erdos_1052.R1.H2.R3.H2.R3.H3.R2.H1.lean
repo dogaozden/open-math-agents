@@ -23,3 +23,4 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R3_H2_R3_H3_R2.H1 := by
     · have := h2 k hp
       rw [two_mul] at this
       omega
+
