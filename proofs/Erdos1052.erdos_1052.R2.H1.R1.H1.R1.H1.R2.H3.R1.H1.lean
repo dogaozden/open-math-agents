@@ -452,3 +452,4 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H1_R1_H1_R1_H1_R2_H3_R1.H1 
   have hq' : 2 ^ n.factorization 2 + 1 ∣ 2 ^ n.factorization 2 * (n / 2 ^ n.factorization 2) := by
     rw [hsplit]; exact hq
   exact hcop.dvd_of_dvd_mul_left hq'
+
