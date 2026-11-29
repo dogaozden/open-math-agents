@@ -8,42 +8,30 @@ namespace ODStep_Erdos1052_erdos_1052_R2_H2_R3_H2_R2_H2_R1_H1_R3_H3
 open EuclideanGeometry 
 open scoped BigOperators Classical
 
+
 theorem leaf : OMA.R_Erdos1052_erdos_1052_R2_H2_R3_H2_R2_H2_R1_H1_R3.H3 := by
   unfold OMA.R_Erdos1052_erdos_1052_R2_H2_R3_H2_R2_H2_R1_H1_R3.H3
-  intro n ha hprod
-  have hn : n ≠ 0 := by
+  intro a p r ha hp hr hpr hd
+  have h2a : 2 ∣ 2 ^ a := dvd_pow_self 2 (by omega)
+  have hp2 : p ≠ 2 := by
     rintro rfl
-    simp at ha
-  have h2 : 2 ∈ n.primeFactors := by
-    rw [← Nat.support_factorization]
-    exact Finsupp.mem_support_iff.mpr (by omega)
-  have hd : 1 + 2 ^ n.factorization 2 ∣ 2 * n := by
-    rw [← hprod]
-    exact Finset.dvd_prod_of_mem (fun p => 1 + p ^ n.factorization p) h2
-  have hn' : 2 ^ n.factorization 2 * (n / 2 ^ n.factorization 2) = n :=
-    Nat.ordProj_mul_ordCompl_eq_self n 2
-  have hd2 : 1 + 2 ^ n.factorization 2 ∣
-      2 ^ (n.factorization 2 + 1) * (n / 2 ^ n.factorization 2) := by
-    have e : 2 * n = 2 ^ (n.factorization 2 + 1) * (n / 2 ^ n.factorization 2) := by
-      rw [pow_succ]
-      conv_lhs => rw [← hn']
-      ring
-    rw [← e]
-    exact hd
-  have hodd : ¬ 2 ∣ 1 + 2 ^ n.factorization 2 := by
-    intro h
-    have h2p : 2 ∣ 2 ^ n.factorization 2 := dvd_pow_self 2 (by omega)
-    rw [add_comm] at h
-    have := (Nat.dvd_add_right h2p).mp h
+    have : 2 ∣ 2 ^ a + 1 := (Dvd.intro r rfl).trans hd
     omega
-  have hcop : Nat.Coprime (1 + 2 ^ n.factorization 2) (2 ^ (n.factorization 2 + 1)) :=
-    Nat.Coprime.pow_right _ ((Nat.Prime.coprime_iff_not_dvd Nat.prime_two).mpr hodd).symm
-  rw [add_comm]
-  first
-    | exact hcop.dvd_of_dvd_mul_left hd2
-    | exact hcop.dvd_of_dvd_mul_right hd2
-    | exact hcop.dvd_of_dvd_mul_left (by rwa [mul_comm] at hd2)
-    | exact hcop.dvd_of_dvd_mul_right (by rwa [mul_comm] at hd2)
+  have hr2 : r ≠ 2 := by
+    rintro rfl
+    have : 2 ∣ 2 ^ a + 1 := (Dvd.intro_left p rfl).trans hd
+    omega
+  have hp3 : 3 ≤ p := by have := hp.two_le; omega
+  have hr3 : 3 ≤ r := by have := hr.two_le; omega
+  have hle : p * r ≤ 2 ^ a + 1 := Nat.le_of_dvd (by positivity) hd
+  refine ⟨le_min hp3 hr3, ?_⟩
+  rcases le_total p r with h | h
+  · rw [min_eq_left h]
+    have : p < r := lt_of_le_of_ne h hpr
+    nlinarith
+  · rw [min_eq_right h]
+    have : r < p := lt_of_le_of_ne h (Ne.symm hpr)
+    nlinarith
 
 end ODStep_Erdos1052_erdos_1052_R2_H2_R3_H2_R2_H2_R1_H1_R3_H3
 
